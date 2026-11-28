@@ -1,0 +1,28 @@
+[
+  {
+    "listing": "/blog.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/projects/field-of-reeds.html",
+      "/projects/signal-bus.html",
+      "/projects/only-way-out.html"
+    ]
+  },
+  {
+    "listing": "/projects.html",
+    "items": [
+      "/projects/go-actions.html",
+      "/projects/go-hit-hurt.html",
+      "/projects/go-input-buffer.html",
+      "/projects/go-tree.html",
+      "/projects/field-of-reeds.html",
+      "/projects/go-state.html",
+      "/projects/signal-bus.html",
+      "/projects/animals.html",
+      "/projects/only-way-out.html"
+    ]
+  }
+]

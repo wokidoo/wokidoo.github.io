@@ -1,0 +1,121 @@
+[
+  {
+    "objectID": "projects/only-way-out.html",
+    "href": "projects/only-way-out.html",
+    "title": "Only Way Out",
+    "section": "",
+    "text": "Play it\n\nOnly Way Out is a platformer developed with the Unity game engine as a submission for CoCo Jam 2021.\nTrapped within cursed armour, this cave-diving adventurer must use rather unconventional methods to get moving and escape to the surface."
+  },
+  {
+    "objectID": "projects/go-state.html",
+    "href": "projects/go-state.html",
+    "title": "GoState",
+    "section": "",
+    "text": "Source code"
+  },
+  {
+    "objectID": "projects/go-hit-hurt.html",
+    "href": "projects/go-hit-hurt.html",
+    "title": "GoHitHurt",
+    "section": "",
+    "text": "Source code"
+  },
+  {
+    "objectID": "projects/field-of-reeds.html",
+    "href": "projects/field-of-reeds.html",
+    "title": "Field of Reeds",
+    "section": "",
+    "text": "Source code\n\nField of Reeds is a 3D dev tool built with the Godot Engine. It provides procedural terrain generation, dynamic environmental interactions, and other advanced mechanics to enhance 3D world creation."
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "No matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Charles Partous",
+    "section": "",
+    "text": "Software & game developer · Montréal\n\n\nI build games, gameplay systems, and open-source tools for the Godot engine.\n\nGet in touch See my work"
+  },
+  {
+    "objectID": "index.html#about",
+    "href": "index.html#about",
+    "title": "Charles Partous",
+    "section": "About",
+    "text": "About\nI’m a game developer and software engineering student at Concordia University in Montréal. I was president of the Concordia Game Development Club (CGD), whose goal is to bring together novice and veteran game developers, share industry-relevant skills and practices, and host competitions and networking events.\nOver the last half-decade I’ve built up experience as both a programmer and a game designer, across a range of academic and personal projects.\nThese days I’m most interested in system design, procedural content generation, and gameplay balancing. I also like giving back to the game dev ecosystem by writing open-source plugins for the Godot engine."
+  },
+  {
+    "objectID": "index.html#work",
+    "href": "index.html#work",
+    "title": "Charles Partous",
+    "section": "Selected work",
+    "text": "Selected work\n\n\n\n\n  \n    \n      \n    \n    \n      2025\n      Field of Reeds\n      Procedural 3D world-building toolkit\n      \n        \n          GodotGDScriptGDShaderBlender\n        \n      \n      \n        Read more\n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2024\n      SignalBus\n      Globally accessible signals for Godot\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        Read more\n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2021\n      Only Way Out\n      Platformer · CoCo Jam 2021\n      \n        \n          UnityC#Game Jam\n        \n      \n      \n        Read more\n        Play\n        \n      \n    \n  \n\n\nNo matching items\n\nAll projects →"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "Charles Partous",
+    "section": "Experience",
+    "text": "Experience\n\n\n\n\n  \n    \n      \n        \n          \n        \n      \n      Aug 2026 – Present\n    \n    \n      Software Developer & Technical Artist\n      \n        \n          Vellocet Corporation\n        \n      \n      \n        \n          Develop a player metrics analysis system for better game design heuristics\n        \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      Nov 2025 – Present\n    \n    \n      IT Assistant\n      \n        \n          CSU (Concordia Student Union)\n        \n      \n      \n        \n          Analyze problems and provide need-based technical solutionsMaintain and administer various IT systems and devicesAssist in the day-to-day operations of the IT department\n        \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      Sep 2023 – Dec 2023\n    \n    \n      System Test Specialist (Intern)\n      \n        \n          Genetec\n        \n      \n      \n        \n          Develop metric collection and analysis tools using InfluxDB and PrometheusDevelop new testing procedures to better meet client needs and expectationsExecute manual software and hardware testing\n        \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      Jul 2023 – May 2025\n    \n    \n      President & Vice-President\n      \n        \n          CGD (Concordia Game Development Club)\n          \n        \n      \n      \n        \n          Coordinate a multi-disciplinary team of developers and artists focused on organizing game development events and fostering a passionate online communityPersonally designed and orchestrated multi-day game jam eventsDeveloped posterity procedures for better organizational sustainability\n        \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      May 2023 – Present\n    \n    \n      Administrative Agent\n      \n        \n          JGH (Jewish General Hospital)\n        \n      \n      \n        \n          Manage the day-to-day administrative needs of in-patient unitsCoordinate with medical staff to organize/schedule transfers, tests, and patient dietsAssist in the training of new administrative staff\n        \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      May 2021 – May 2023\n    \n    \n      Transport Attendant\n      \n        \n          JGH (Jewish General Hospital)\n        \n      \n      \n        \n          Provide transportation services to patients across healthcare facilitiesMaintain isolation prevention proceduresAssist in the training of new department staff\n        \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      Apr 2020 – Aug 2020\n    \n    \n      QA Tester\n      \n        \n          Keywords Studios\n        \n      \n      \n        \n          Participate in large team-based smoke testingHelp develop new testing proceduresExecute manual gameplay and software testingCreate bug reports\n        \n      \n    \n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Charles Partous",
+    "section": "Education",
+    "text": "Education\n\n\n\n\n  \n    \n      \n        \n          \n        \n      \n      May 2022 – Present\n    \n    \n      Software Engineering (B.Eng)\n      \n        \n          Concordia University\n        \n      \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      Sep 2020 – May 2022\n    \n    \n      Computer Engineering (B.Eng)\n      \n        \n          Concordia University (concentration transfer)\n        \n      \n      \n    \n  \n\n  \n    \n      \n        \n          \n        \n      \n      Sep 2017 – May 2020\n    \n    \n      Mechanical Engineering Technology (DEC)\n      \n        \n          Dawson College\n        \n      \n      \n    \n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Charles Partous",
+    "section": "Skills",
+    "text": "Skills\n\n\nLanguages & frameworks\n\nC++\nC#\nGDScript\nPython\nJava\nJavaScript\nHTML & CSS\nSDL2\nOpenGL\n\n\n\nEngines\n\nGodot\nUnity\n\n\n\nTools\n\nGit\nBlender\nVisual Studio\nVS Code\nJira\nAzure\nInfluxDB\nGrafana\nPrometheus\nSOLIDWORKS\nAutodesk Inventor\n\n\n\nSpoken\n\nEnglish (native)\nFrench (native)"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "2026\n      GoActions\n      Node-based events\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        \n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2026\n      GoHitHurt\n      Generic node-based hurtboxes & hitboxes\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        \n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2026\n      GoInputBuffer\n      Global input buffering\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        \n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2026\n      GoTree\n      Node-based decision trees\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        \n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2025\n      Field of Reeds\n      Procedural 3D world-building toolkit\n      \n        \n          GodotGDScriptGDShaderBlender\n        \n      \n      \n        Read more\n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2025\n      GoState\n      Node-based state machines\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        \n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2024\n      SignalBus\n      Globally accessible signals for Godot\n      \n        \n          GodotGDScriptPlugin\n        \n      \n      \n        Read more\n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2023\n      Animals\n      Procedurally generated creatures in a custom renderer\n      \n        \n          C++OpenGLPCG\n        \n      \n      \n        Read more\n        \n        Source\n      \n    \n  \n\n  \n    \n      \n    \n    \n      2021\n      Only Way Out\n      Platformer · CoCo Jam 2021\n      \n        \n          UnityC#Game Jam\n        \n      \n      \n        Read more\n        Play\n        \n      \n    \n  \n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/animals.html",
+    "href": "projects/animals.html",
+    "title": "Animals",
+    "section": "",
+    "text": "Source code\n\nAnimals is a 3D rendering engine written in C++ and OpenGL that implements a procedural content generation system for 3D models. The system generates a set of random, animated, bipedal “animal” entities at runtime."
+  },
+  {
+    "objectID": "projects/go-actions.html",
+    "href": "projects/go-actions.html",
+    "title": "GoActions",
+    "section": "",
+    "text": "Source code"
+  },
+  {
+    "objectID": "projects/go-input-buffer.html",
+    "href": "projects/go-input-buffer.html",
+    "title": "GoInputBuffer",
+    "section": "",
+    "text": "Source code"
+  },
+  {
+    "objectID": "projects/go-tree.html",
+    "href": "projects/go-tree.html",
+    "title": "GoTree",
+    "section": "",
+    "text": "Source code"
+  },
+  {
+    "objectID": "projects/signal-bus.html",
+    "href": "projects/signal-bus.html",
+    "title": "SignalBus",
+    "section": "",
+    "text": "Source code\n\nSignalBus is a plugin that provides a global signal management system for the Godot game engine. It decouples signals from individual scripts, enabling one-to-many or many-to-many communication between nodes."
+  }
+]
