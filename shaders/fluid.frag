@@ -8,8 +8,8 @@ uniform vec3  uAccent;      // accent colour
 uniform float uDark;        // 0 light mode, 1 dark mode
 uniform float uScroll;
 
-const int STEPS = 48;
-vec3 move_speed = vec3(0.0,-0.05,0.025);
+const int STEPS = 16;
+vec3 move_speed = vec3(0.0,0,0.075);
 float near_plane = 1.0;
 float far_plane = 3.0;
 float cam_fov = 2.0;
@@ -118,15 +118,13 @@ void main() {
 
   vec3 ray_dir = normalize(vec3(uv.xy, cam_fov));
 
-  float t_near = near_plane / ray_dir.z;
-  float t_far  = far_plane  / ray_dir.z;
-  float step_size = (t_far - t_near) / float(STEPS);
+  float step_size = (far_plane - near_plane) / float(STEPS);
 
-  float depth = far_plane;
+  float depth = far_plane;              // a miss counts as "at the far plane"
   for (int i = 0; i < STEPS; i++) {
-    float t = t_near + step_size * float(i);
+    float t = near_plane + step_size * float(i);
     if (snoise(cam_pos + ray_dir * t) > 0.5) {
-      depth = t * ray_dir.z;
+      depth = t;                        // distance along the ray, not z
       break;
     }
   }
