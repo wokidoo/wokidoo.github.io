@@ -37,7 +37,7 @@ socials: &socials
 
 website:
   title: Charles Partous
-  site-url: https://wokidoo.github.io
+  site-url: https://charlespartous.com
   description: Software and game developer based in Montréal.
   draft-mode: gone          # posts with `draft: true` are left out of the build
   page-navigation: false
