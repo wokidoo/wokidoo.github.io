@@ -1,0 +1,5 @@
+# Applies to every post in blog/.
+author: Charles Partous
+date-format: MMMM D, YYYY
+title-block-categories: true
+body-classes: blog-post

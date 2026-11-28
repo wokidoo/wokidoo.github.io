@@ -1,0 +1,8 @@
+---
+title: GoInputBuffer
+subtitle: Global input buffering
+image: https://raw.githubusercontent.com/wokidoo/GoInputBuffer/refs/heads/main/icon.svg
+tags: [Godot, GDScript, Plugin]
+repo: https://github.com/wokidoo/GoInputBuffer
+year: 2026
+---

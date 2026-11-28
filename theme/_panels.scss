@@ -1,0 +1,57 @@
+// ============================================================================
+//  Reading panels: frosted boxes behind the text, so it stays readable over
+//  the shader background. Strength and blur: settings.scss.
+//    - Home page (body.home): the hero and each ## section get their own
+//      panel, with the background showing in the gaps between them.
+//    - Every other page: one panel around the whole content column.
+// ============================================================================
+
+%reading-panel {
+  background: var(--panel);
+  backdrop-filter: blur(var(--panel-blur));
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  border: var(--hairline);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+body.home main.content {
+  > .hero,
+  > section.level2 {
+    @extend %reading-panel;
+  }
+
+  // The panels' own padding does the spacing the hero used to.
+  > .hero { margin-top: 0; }
+  > section.level2 { margin-top: var(--space-md); }
+}
+
+body:not(.home) main.content {
+  @extend %reading-panel;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+
+  #title-block-header.quarto-title-block { margin-top: 0; }
+}
+
+// Footer: same frosting, as a bar.
+.nav-footer {
+  background: var(--panel);
+  backdrop-filter: blur(var(--panel-blur));
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+}
+
+// Phones: run panels edge to edge so the text keeps its width.
+@media (max-width: 40rem) {
+  body.home main.content > :is(.hero, section.level2),
+  body:not(.home) main.content {
+    border-inline: none;
+    border-radius: 0;
+    padding-inline: var(--gutter);
+  }
+
+  // Home panels sit inside main's gutter; pull them out to the screen edge.
+  body.home main.content > :is(.hero, section.level2) {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}

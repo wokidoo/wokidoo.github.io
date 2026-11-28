@@ -1,0 +1,92 @@
+// ============================================================================
+//  Timeline: Experience and Education entries (_templates/timeline.ejs).
+//  Left rail = logo + dates; right = title, organisation, bullet points.
+// ============================================================================
+
+.timeline {
+  border-top: var(--hairline);
+}
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: var(--space-md);
+  border-bottom: var(--hairline);
+}
+
+.timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+// Logos sit on a fixed light tile in both modes, because most logos are
+// drawn for white. Set `logo-bg: dark` on an entry for a white logo.
+.logo-tile {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  aspect-ratio: 3 / 2;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--line);
+
+  &[data-bg="dark"] { background: var(--stage); }
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+main.content .timeline-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.timeline-org {
+  margin: 0.25rem 0 0;
+  font-weight: 500;
+  color: var(--accent-text);
+
+  a { color: inherit; }
+}
+
+.timeline-points {
+  display: grid;
+  gap: 0.35rem;
+  margin: var(--space-sm) 0 0;
+  padding-inline-start: 1.1rem;
+  color: var(--muted);
+
+  li::marker { color: var(--accent); }
+}
+
+@media (max-width: 44rem) {
+  .timeline-entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .timeline-rail {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .logo-tile { width: 4.5rem; }
+}

@@ -1,0 +1,14 @@
+---
+title: SignalBus
+subtitle: Globally accessible signals for Godot
+image: https://raw.githubusercontent.com/wokidoo/SignalBus/refs/heads/main/icon.svg
+tags: [Godot, GDScript, Plugin]
+repo: https://github.com/wokidoo/SignalBus
+year: 2024
+order: 2
+featured: true
+---
+
+SignalBus is a plugin that provides a global signal management system for the
+Godot game engine. It decouples signals from individual scripts, enabling
+one-to-many or many-to-many communication between nodes.

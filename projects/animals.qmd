@@ -1,0 +1,12 @@
+---
+title: Animals
+subtitle: Procedurally generated creatures in a custom renderer
+image: ../img/projects/animals.gif
+tags: [C++, OpenGL, PCG]
+repo: https://github.com/AmelieSing/COMP371
+year: 2023
+---
+
+Animals is a 3D rendering engine written in C++ and OpenGL that implements a
+procedural content generation system for 3D models. The system generates a set
+of random, animated, bipedal "animal" entities at runtime.

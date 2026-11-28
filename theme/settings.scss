@@ -1,0 +1,67 @@
+/*-- scss:defaults --*/
+// ============================================================================
+//  SETTINGS: the knobs for the whole site's look.
+//
+//  Change a value here, save, and `quarto preview` reloads. Every component
+//  reads these through CSS variables, so you should rarely need to touch the
+//  other files in theme/.
+//
+//  Colours come in pairs: one for light mode, one for dark mode.
+// ============================================================================
+
+// --- Accent -----------------------------------------------------------------
+// The one brand colour: rules, bullets, primary button, hovers.
+$accent:            #ffd400;   // gold
+$on-accent:         #141414;   // text that sits on an accent fill
+
+// --- Light mode ---------------------------------------------------------------
+$light-paper:       #faf9f6;   // page background
+$light-ink:         #141414;   // main text
+$light-muted:       #5c5c62;   // secondary text
+$light-surface:     #ffffff;   // cards
+$light-line:        rgba(20, 20, 20, 0.12);  // borders and hairlines
+$light-accent-text: #7a5800;   // accent dark enough to read as text
+
+// --- Dark mode ----------------------------------------------------------------
+$dark-paper:        #0e0e10;
+$dark-ink:          #f2f2ef;
+$dark-muted:        #a3a3aa;
+$dark-surface:      #17171a;
+$dark-line:         rgba(242, 242, 239, 0.14);
+$dark-accent-text:  #ffd400;
+
+// --- Stage --------------------------------------------------------------------
+// Backdrop behind project thumbnails, in both modes. Dark so that GIFs and
+// the light-grey plugin icons both read well.
+$stage:             #1b1b1f;
+
+// --- Background glow ------------------------------------------------------------
+// Soft colour washes behind the page that drift and follow the mouse.
+// Strength 0 turns them off completely; 1 is very loud.
+$glow-strength-light: 0.28;
+$glow-strength-dark:  0.22;
+$glow-1: #ffc300;   // gold
+$glow-2: #ff5e3a;   // coral
+$glow-3: #2f9bff;   // sky
+$glow-4: #8b5cf6;   // violet
+
+// --- Reading panels ---------------------------------------------------------------
+// Frosted boxes behind the text so it stays readable over the shader
+// (theme/_panels.scss). Opacity 0 = invisible, 1 = solid page colour.
+// Blur 0 turns the frosting off (also cheaper on slow GPUs).
+$panel-opacity-light: 0.72;
+$panel-opacity-dark:  0.66;
+$panel-blur:          10px;
+
+// --- Type ---------------------------------------------------------------------
+// If you change a family here, change the Google Fonts link in
+// _includes/fonts.html to load it.
+$font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;  // headings
+$font-body:    "Inter", system-ui, -apple-system, sans-serif;          // text
+$font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; // labels, dates, code
+$font-size-base-rem: 1.0625rem;
+
+// --- Shape & layout ---------------------------------------------------------------
+$content-width: 66rem;   // max width of the page column
+$radius:        0.875rem; // cards, photo, tiles
+$radius-small:  0.5rem;

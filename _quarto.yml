@@ -1,0 +1,74 @@
+# ============================================================================
+# Site config. Content lives in the folders; the look lives in theme/.
+# See README.md for how to add, remove, and restyle things.
+# ============================================================================
+
+project:
+  type: website
+  output-dir: _site
+  resources:         # copied to the site as-is
+    - js/
+    - shaders/*.frag
+  render:            # only these become pages (templates, data, README don't)
+    - index.qmd
+    - projects.qmd
+    - blog.qmd
+    - projects/*.qmd
+    - blog/posts/*/index.qmd
+
+# Social links, defined once and reused in the navbar and footer (*socials).
+# Icon names: https://icons.getbootstrap.com
+socials: &socials
+  - icon: envelope
+    href: mailto:charles.partous+website@gmail.com
+    aria-label: Email
+  - icon: github
+    href: https://github.com/wokidoo
+    aria-label: GitHub
+  - icon: linkedin
+    href: https://ca.linkedin.com/in/charles-partous-888945164
+    aria-label: LinkedIn
+  - icon: controller
+    href: https://wokidoo.itch.io
+    aria-label: itch.io
+  - icon: cup-hot
+    href: https://buymeacoffee.com/charles.partous
+    aria-label: Buy Me a Coffee
+
+website:
+  title: Charles Partous
+  site-url: https://wokidoo.github.io
+  description: Software and game developer based in Montréal.
+  draft-mode: gone          # posts with `draft: true` are left out of the build
+  page-navigation: false
+  navbar:
+    pinned: true
+    left:
+      - href: index.qmd#experience
+        text: Experience
+      - href: projects.qmd
+        text: Projects
+      # Uncomment once the first post is published:
+      # - href: blog.qmd
+      #   text: Blog
+    right: *socials
+  page-footer:
+    left: "© 2026 Charles Partous"
+    right: *socials
+
+format:
+  html:
+    # Later files win, so the order is: machinery, your settings, then mode.
+    theme:
+      light: [theme/site.scss, theme/settings.scss, theme/light.scss]
+      dark: [theme/site.scss, theme/settings.scss, theme/dark.scss]
+    include-in-header: _includes/fonts.html
+    include-after-body:
+      - _includes/parallax.html          # mouse parallax for the CSS glow
+      - _includes/shader-background.html # three.js shader; delete to use the CSS glow
+      - _includes/project-controls.html
+    respect-user-color-scheme: true  # follow the visitor's OS light/dark setting
+    page-layout: full
+    toc: false
+    anchor-sections: false
+    smooth-scroll: true

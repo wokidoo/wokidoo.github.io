@@ -1,0 +1,12 @@
+---
+title: Projects
+subtitle: Games, tools, and experiments.
+# Newest first (by `year:`), ties A–Z. Visitors can re-sort on the page.
+listing:
+  contents: projects/*.qmd
+  template: _templates/projects.ejs
+  sort: ["year desc", "title"]
+---
+
+::: {#project-controls .project-controls}
+:::

@@ -1,0 +1,10 @@
+---
+title: Blog
+subtitle: Notes on game development, tools, and whatever I'm building.
+listing:
+  contents: blog/posts/*/index.qmd
+  template: _templates/posts.ejs
+  sort: date desc
+  date-format: MMM D, YYYY
+  feed: true
+---

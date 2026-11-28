@@ -1,0 +1,17 @@
+```{=html}
+<%
+/* Blog post list — used by blog.qmd. Each post is a folder in blog/posts/
+   with an index.qmd. Fields: title, date, description, categories. */
+%>
+<ol class="post-list list">
+<% for (const item of items) { %>
+  <li class="post-item" <%= metadataAttrs(item) %>>
+    <time class="post-date listing-date"><%- item.date %></time>
+    <div>
+      <h3 class="post-title"><a class="listing-title" href="<%- item.path %>"><%- item.title %></a></h3>
+      <% if (item.description) { %><p class="post-summary listing-description"><%- item.description %></p><% } %>
+    </div>
+  </li>
+<% } %>
+</ol>
+```

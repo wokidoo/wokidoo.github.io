@@ -1,0 +1,115 @@
+<script>
+  /* Projects page controls: a tag filter and a sort order.
+     Builds both inside #project-controls (in projects.qmd) from the cards'
+     data-tags / data-year / data-title attributes, so new tags
+     and projects appear without editing anything here.
+     State lives in the URL as #tag=<name>&sort=<key>, so any view can be
+     linked to (the tag chips on each card link to #tag=<name>).
+     Does nothing on pages without #project-controls. */
+  (function () {
+    var root = document.getElementById("project-controls");
+    if (!root) return;
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card[data-tags]"));
+    if (!cards.length) return;
+    var grid = cards[0].parentElement;
+
+    // --- Data ------------------------------------------------------------------
+    var tagsOf = function (card) { return card.dataset.tags.split("|").filter(Boolean); };
+    var num = function (value, fallback) { var n = parseFloat(value); return isNaN(n) ? fallback : n; };
+    var byTitle = function (a, b) { return a.dataset.title.localeCompare(b.dataset.title); };
+    var byYear = function (direction) {
+      // Projects without a year go last either way; ties go A–Z.
+      return function (a, b) {
+        var ya = num(a.dataset.year, NaN), yb = num(b.dataset.year, NaN);
+        if (isNaN(ya) !== isNaN(yb)) return isNaN(ya) ? 1 : -1;
+        return direction * (ya - yb) || byTitle(a, b);
+      };
+    };
+
+    var sorts = [];
+    if (cards.some(function (c) { return c.dataset.year; })) {
+      sorts.push({ key: "newest", label: "Newest", compare: byYear(-1) });
+      sorts.push({ key: "oldest", label: "Oldest", compare: byYear(1) });
+    }
+    sorts.push({ key: "name", label: "A–Z", compare: byTitle });
+    var defaultSort = sorts[0].key; // Newest, or A–Z if no project has a year
+
+    var counts = {};
+    cards.forEach(function (card) {
+      tagsOf(card).forEach(function (tag) { counts[tag] = (counts[tag] || 0) + 1; });
+    });
+    var tags = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
+
+    // --- UI --------------------------------------------------------------------
+    var state = { tag: "", sort: defaultSort };
+
+    function group(className, label) {
+      var g = document.createElement("div");
+      g.className = "control-group " + className;
+      g.setAttribute("role", "group");
+      g.setAttribute("aria-label", label);
+      var l = document.createElement("span");
+      l.className = "control-label";
+      l.textContent = label.split(" ")[0];
+      g.appendChild(l);
+      root.appendChild(g);
+      return g;
+    }
+
+    function button(parent, field, value, html) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "control-button";
+      b.dataset.field = field;
+      b.dataset.value = value;
+      b.innerHTML = html;
+      b.addEventListener("click", function () {
+        state[field] = value;
+        apply(true);
+      });
+      parent.appendChild(b);
+      return b;
+    }
+
+    var tagGroup = group("tag-filter", "Filter by tag");
+    var sortGroup = group("sort-order", "Sort projects");
+    var count = function (n) { return ' <span class="control-count">' + n + "</span>"; };
+    var buttons = [button(tagGroup, "tag", "", "All" + count(cards.length))]
+      .concat(tags.map(function (t) { return button(tagGroup, "tag", t, t + count(counts[t])); }))
+      .concat(sorts.map(function (s) { return button(sortGroup, "sort", s.key, s.label); }));
+
+    // --- Apply -----------------------------------------------------------------
+    function apply(updateUrl) {
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(state[b.dataset.field] === b.dataset.value));
+      });
+
+      var sort = sorts.filter(function (s) { return s.key === state.sort; })[0];
+      cards.slice().sort(sort.compare).forEach(function (card) {
+        card.hidden = Boolean(state.tag) && tagsOf(card).indexOf(state.tag) === -1;
+        grid.appendChild(card); // re-appending moves it to the end, in order
+      });
+
+      if (updateUrl) {
+        var params = new URLSearchParams();
+        if (state.tag) params.set("tag", state.tag);
+        if (state.sort !== defaultSort) params.set("sort", state.sort);
+        var hash = params.toString();
+        history.replaceState(null, "", hash ? "#" + hash : location.pathname);
+      }
+    }
+
+    function fromUrl() {
+      var params = new URLSearchParams(location.hash.slice(1));
+      var tag = params.get("tag") || "";
+      var sort = params.get("sort") || defaultSort;
+      state.tag = counts[tag] ? tag : "";
+      state.sort = sorts.some(function (s) { return s.key === sort; }) ? sort : defaultSort;
+      apply(false);
+    }
+
+    window.addEventListener("hashchange", fromUrl);
+    fromUrl();
+  })();
+</script>

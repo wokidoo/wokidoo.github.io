@@ -1,0 +1,16 @@
+---
+title: Only Way Out
+subtitle: Platformer · CoCo Jam 2021
+image: ../img/projects/only-way-out.png
+tags: [Unity, C#, Game Jam]
+play: https://wokidoo.itch.io/only-way-out
+year: 2021
+order: 3
+featured: true
+---
+
+Only Way Out is a platformer developed with the Unity game engine as a
+submission for CoCo Jam 2021.
+
+Trapped within cursed armour, this cave-diving adventurer must use rather
+unconventional methods to get moving and escape to the surface.

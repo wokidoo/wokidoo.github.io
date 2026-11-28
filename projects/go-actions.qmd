@@ -1,0 +1,8 @@
+---
+title: GoActions
+subtitle: Node-based events
+image: https://raw.githubusercontent.com/wokidoo/GoActions/refs/heads/main/icon.svg
+tags: [Godot, GDScript, Plugin]
+repo: https://github.com/wokidoo/GoActions
+year: 2026
+---

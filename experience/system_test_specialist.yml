@@ -1,0 +1,10 @@
+- title: System Test Specialist (Intern)
+  org: Genetec
+  start-date: 2023/09
+  end-date: 2023/12
+  logo: img/logos/genetec.svg
+  logo-bg: dark   # the Genetec logo is white, so it needs a dark tile
+  points:
+    - Develop metric collection and analysis tools using InfluxDB and Prometheus
+    - Develop new testing procedures to better meet client needs and expectations
+    - Execute manual software and hardware testing

@@ -1,0 +1,93 @@
+// ============================================================================
+//  Background. Two options:
+//    - the three.js shader in shaders/*.frag (when it's running, <html> has
+//      .has-shader-background and the CSS glow below is hidden), or
+//    - the CSS glow below, which is also the fallback if WebGL fails.
+// ============================================================================
+
+#shader-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+
+html.has-shader-background {
+  #shader-background { opacity: 1; }
+
+  &::before,
+  body::before,
+  body::after { display: none; }
+}
+
+// ============================================================================
+//  CSS glow: three fixed layers of soft colour washes. Each drifts on
+//  its own slow loop and pans against the pointer (_includes/parallax.html
+//  writes --pointer-x/--pointer-y). Colours and strength: settings.scss.
+// ============================================================================
+
+:root {
+  --pointer-x: 0;
+  --pointer-y: 0;
+}
+
+html::before,
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  will-change: transform, translate;
+}
+
+// Back layer: large, slow, barely follows the pointer.
+html::before {
+  background-image:
+    radial-gradient(60rem 55rem at 8% 6%, var(--glow-1), transparent 68%),
+    radial-gradient(55rem 50rem at 92% 88%, var(--glow-3), transparent 68%);
+  animation: glow-drift-a 60s ease-in-out infinite alternate;
+  translate: calc(var(--pointer-x) * -1.25rem) calc(var(--pointer-y) * -1.25rem);
+  transition: translate 1.6s var(--ease-out);
+}
+
+// Middle layer.
+body::before {
+  background-image:
+    radial-gradient(40rem 38rem at 84% 6%, var(--glow-2), transparent 66%),
+    radial-gradient(36rem 34rem at 6% 74%, var(--glow-4), transparent 66%);
+  animation: glow-drift-b 38s ease-in-out infinite alternate;
+  translate: calc(var(--pointer-x) * -3rem) calc(var(--pointer-y) * -3rem);
+  transition: translate 1.2s var(--ease-out);
+}
+
+// Front layer: smallest, moves most.
+body::after {
+  background-image:
+    radial-gradient(26rem 24rem at 28% 12%, var(--glow-2), transparent 62%),
+    radial-gradient(28rem 26rem at 90% 50%, var(--glow-1), transparent 62%);
+  animation: glow-drift-c 46s ease-in-out infinite alternate;
+  translate: calc(var(--pointer-x) * -5rem) calc(var(--pointer-y) * -5rem);
+  transition: translate 0.9s var(--ease-out);
+}
+
+@keyframes glow-drift-a {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.1); }
+}
+
+@keyframes glow-drift-b {
+  from { transform: translate3d(-4%, 2%, 0) scale(1.06) rotate(-2deg); }
+  to   { transform: translate3d(5%, -3%, 0) scale(1.16) rotate(3deg); }
+}
+
+@keyframes glow-drift-c {
+  from { transform: translate3d(4%, 3%, 0) scale(1.12) rotate(2deg); }
+  to   { transform: translate3d(-5%, -4%, 0) scale(1) rotate(-3deg); }
+}

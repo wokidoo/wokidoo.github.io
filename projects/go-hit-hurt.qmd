@@ -1,0 +1,8 @@
+---
+title: GoHitHurt
+subtitle: Generic node-based hurtboxes & hitboxes
+image: https://raw.githubusercontent.com/wokidoo/GoHitHurt/refs/heads/main/icon.svg
+tags: [Godot, GDScript, Plugin]
+repo: https://github.com/wokidoo/GoHitHurt
+year: 2026
+---

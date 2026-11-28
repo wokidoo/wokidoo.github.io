@@ -1,0 +1,98 @@
+// ============================================================================
+//  Chrome: navbar, footer, and the title block on Projects/Blog/project pages.
+// ============================================================================
+
+.navbar {
+  background-color: var(--bar) !important;
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: var(--hairline);
+}
+
+.navbar-brand,
+.navbar-title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink) !important;
+}
+
+.navbar-nav .nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &.active { color: var(--ink); }
+}
+
+// Underline grows on hover; text links only, not the icon buttons.
+.navbar-nav .nav-link:has(.menu-text)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s var(--ease);
+}
+
+.navbar-nav .nav-link:is(:hover, :focus-visible, .active)::after {
+  transform: scaleX(1);
+}
+
+.quarto-color-scheme-toggle .bi::before { color: var(--muted); }
+
+.nav-footer {
+  border-top: var(--hairline);
+  padding-block: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: transparent;
+}
+
+.nav-footer .nav-link { color: var(--muted); }
+.nav-footer .nav-link:hover { color: var(--ink); }
+
+// Title block on pages that have a `title:` (Projects, Blog, posts, projects).
+#title-block-header.quarto-title-block {
+  margin-block: var(--space-lg) var(--space-md);
+
+  .title {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .subtitle {
+    margin-top: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .quarto-title-meta-heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.quarto-title .quarto-categories .quarto-category {
+  border: var(--hairline);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: none;
+  opacity: 1;
+  color: var(--muted);
+}

@@ -1,0 +1,110 @@
+---
+pagetitle: Charles Partous
+body-classes: home   # home page: one reading panel per section (theme/_panels.scss)
+listing:
+  - id: experience-list
+    contents: experience/*.yml
+    template: _templates/timeline.ejs
+    sort: start-date desc
+    field-types: { start-date: date, end-date: date }
+    date-format: MMM YYYY
+  - id: education-list
+    contents: education/*.yml
+    template: _templates/timeline.ejs
+    sort: start-date desc
+    field-types: { start-date: date, end-date: date }
+    date-format: MMM YYYY
+  - id: work-list
+    contents: projects/*.qmd
+    template: _templates/projects.ejs
+    include: { featured: true }
+    sort: order
+---
+
+::: {.hero}
+::: {.hero-photo}
+![](img/me.jpeg){fig-alt="Portrait of Charles Partous"}
+:::
+
+::: {.hero-text}
+[Software & game developer · Montréal]{.eyebrow}
+
+# Charles Partous {.hero-name}
+
+I build games, gameplay systems, and open-source tools for the Godot engine.
+
+::: {.button-row}
+[Get in touch](mailto:charles.partous+website@gmail.com){.button .button-primary}
+[See my work](projects.qmd){.button}
+:::
+:::
+:::
+
+## About {#about}
+
+I'm a game developer and software engineering student at Concordia University
+in Montréal. I was president of the Concordia Game Development Club
+([CGD](https://www.concordiagamedev.ca/)), whose goal is to bring together
+novice and veteran game developers, share industry-relevant skills and
+practices, and host competitions and networking events.
+
+Over the last half-decade I've built up experience as both a programmer and a
+game designer, across a range of academic and personal projects.
+
+These days I'm most interested in system design, procedural content
+generation, and gameplay balancing. I also like giving back to the game dev
+ecosystem by writing open-source plugins for the
+[Godot](https://godotengine.org/) engine.
+
+## Selected work {#work}
+
+::: {#work-list}
+:::
+
+[All projects →](projects.qmd){.text-link}
+
+## Experience {#experience}
+
+::: {#experience-list}
+:::
+
+## Education {#education}
+
+::: {#education-list}
+:::
+
+## Skills {#skills}
+
+::: {.skills}
+### Languages & frameworks
+- C++
+- C#
+- GDScript
+- Python
+- Java
+- JavaScript
+- HTML & CSS
+- SDL2
+- OpenGL
+
+### Engines
+- Godot
+- Unity
+
+### Tools
+- Git
+- Blender
+- Visual Studio
+- VS Code
+- Jira
+- Azure
+- InfluxDB
+- Grafana
+- Prometheus
+- SOLIDWORKS
+- Autodesk Inventor
+
+### Spoken
+- English (native)
+- French (native)
+:::

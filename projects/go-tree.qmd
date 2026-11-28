@@ -1,0 +1,8 @@
+---
+title: GoTree
+subtitle: Node-based decision trees
+image: https://raw.githubusercontent.com/wokidoo/GoTree/refs/heads/main/icon.svg
+tags: [Godot, GDScript, Plugin]
+repo: https://github.com/wokidoo/GoTree
+year: 2026
+---

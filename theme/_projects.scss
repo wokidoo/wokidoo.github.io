@@ -1,0 +1,185 @@
+// ============================================================================
+//  Projects: the card grid (_templates/projects.ejs) and the header on each
+//  project page (_includes/project-header.lua).
+// ============================================================================
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-md);
+  margin-block: var(--space-md) var(--space-lg);
+}
+
+.project-card {
+  position: relative; // anchors the stretched title link
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: var(--hairline);
+  border-radius: var(--radius);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.project-thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.07), transparent 70%), var(--stage);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s var(--ease);
+  }
+
+  // SVG icons sit centred at a fixed size instead of filling the frame.
+  &.is-icon {
+    display: grid;
+    place-items: center;
+
+    img { width: 34%; height: auto; object-fit: contain; }
+  }
+}
+
+.project-card:hover .project-thumb img { transform: scale(1.04); }
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+main.content .project-title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+
+  a { color: inherit; text-decoration: none; }
+
+  // The whole card is clickable through this link…
+  a.stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.project-subtitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.project-body .tag-list { margin-top: var(--space-2xs); }
+
+.project-links {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: auto;
+  padding-top: var(--space-sm);
+
+  // …but these stay clickable on top of it.
+  a { position: relative; z-index: 1; }
+}
+
+// --- Project page header -----------------------------------------------------
+
+.project-hero {
+  max-width: 44rem;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--stage);
+  border: var(--hairline);
+
+  p { margin: 0; }
+  img { display: block; width: 100%; height: auto; }
+  img[src$=".svg"] { width: 7rem; margin: var(--space-xl) auto; }
+}
+
+// --- Filter + sort controls (projects page) -------------------------------------
+// Built by _includes/project-controls.html from the cards' data.
+
+.project-controls {
+  display: grid;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.control-label {
+  min-width: 4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.control-button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+
+  &:hover { border-color: var(--ink); color: var(--ink); }
+
+  &[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.control-count { opacity: 0.6; }
+
+.project-year {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+// `hidden` has to beat the card's display: flex.
+.project-card[hidden] { display: none; }
+
+// Tag chips on cards are links to the filtered view; keep them above the
+// card's stretched title link.
+.project-body .tag-list a {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-body .tag-list li:has(a:hover) {
+  border-color: var(--accent);
+  color: var(--ink);
+}

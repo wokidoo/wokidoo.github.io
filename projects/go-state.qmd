@@ -1,0 +1,8 @@
+---
+title: GoState
+subtitle: Node-based state machines
+image: https://raw.githubusercontent.com/wokidoo/GoState/refs/heads/main/icon.svg
+tags: [Godot, GDScript, Plugin]
+repo: https://github.com/wokidoo/GoState
+year: 2025
+---

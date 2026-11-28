@@ -1,0 +1,51 @@
+<script>
+  /* Background parallax (theme/_background.scss).
+     Publishes the pointer position as --pointer-x / --pointer-y on <html>
+     (-0.5 … 0.5 from centre). _background.scss multiplies those into the `translate`
+     of each background layer, so the amount of travel and the easing are
+     tuning decisions that stay in the CSS. */
+  (function () {
+    var root = document.documentElement;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var fine = window.matchMedia("(pointer: fine)");
+
+    // No parallax for touch or for readers who asked for less motion.
+    if (reduced.matches || !fine.matches) return;
+
+    var x = 0;
+    var y = 0;
+    var queued = false;
+
+    function publish() {
+      root.style.setProperty("--pointer-x", x.toFixed(3));
+      root.style.setProperty("--pointer-y", y.toFixed(3));
+      queued = false;
+    }
+
+    window.addEventListener("pointermove", function (event) {
+      x = event.clientX / window.innerWidth - 0.5;
+      y = event.clientY / window.innerHeight - 0.5;
+      if (queued) return;      // one write per frame, not one per event
+      queued = true;
+      window.requestAnimationFrame(publish);
+    }, { passive: true });
+
+    // Settle back to centre when the pointer leaves the window.
+    window.addEventListener("pointerleave", function () {
+      x = 0;
+      y = 0;
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(publish);
+      }
+    }, { passive: true });
+
+    reduced.addEventListener("change", function (event) {
+      if (event.matches) {
+        x = 0;
+        y = 0;
+        publish();
+      }
+    });
+  })();
+</script>

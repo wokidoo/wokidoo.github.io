@@ -1,0 +1,205 @@
+// ============================================================================
+//  Base: page column, type, links, section headings, and the small shared
+//  pieces (buttons, text links, tags, eyebrow) used across components.
+// ============================================================================
+
+html {
+  background-color: var(--paper);
+  scroll-padding-top: 5.5rem; // pinned navbar; keep #anchors in view
+}
+
+body {
+  background-color: transparent; // <html> carries the paper colour
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+// page-layout: full gives us the whole viewport; put content back in a column
+// and line the navbar and footer up with it.
+main.content,
+.navbar > .navbar-container,
+.nav-footer {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+main.content {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+
+main.content p,
+main.content li {
+  max-width: 68ch;
+}
+
+// --- Headings ----------------------------------------------------------------
+
+main.content :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  border-bottom: none;
+}
+
+// Section headings: a short accent rule above each one.
+main.content section.level2 {
+  margin-top: var(--space-2xl);
+}
+
+main.content h2 {
+  position: relative;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  margin: 0 0 var(--space-md);
+  padding-top: var(--space-sm);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 2.5rem;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+}
+
+main.content h3 {
+  font-size: var(--text-lg);
+}
+
+// --- Links -------------------------------------------------------------------
+
+main.content :is(p, li) a:not(.button, .text-link) {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+
+  &:hover { color: var(--accent-text); }
+}
+
+// "Read more →"-style link: mono caps with an accent underline on hover.
+.text-link {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.25s var(--ease);
+
+  &:hover,
+  &:focus-visible { background-size: 100% 2px; color: var(--accent-text); }
+}
+
+// --- Buttons -----------------------------------------------------------------
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block: var(--space-md);
+
+  p { margin: 0; display: contents; }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--ink);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+}
+
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--accent);
+    border-color: var(--on-accent);
+    color: var(--on-accent);
+  }
+}
+
+// --- Small labels ------------------------------------------------------------
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.28rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--muted);
+  }
+}
+
+// --- Accessibility -----------------------------------------------------------
+
+:where(a, button, .button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

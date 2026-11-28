@@ -1,0 +1,46 @@
+```{=html}
+<%
+/* Timeline — used by Experience and Education (see index.qmd).
+   One YAML file per entry. Fields (only `title` is required):
+     title, org, url, start-date, end-date, logo, logo-bg (light | dark), points
+   A missing end-date shows "Present". */
+
+const period = (item) => {
+  const start = item["start-date"];
+  const end = item["end-date"];
+  if (!start && !end) return "";
+  if (!start) return end;
+  return `${start} – ${end || "Present"}`;
+};
+
+const list = (value) => (!value ? [] : Array.isArray(value) ? value : [value]);
+%>
+<div class="timeline list">
+<% for (const item of items) { %>
+  <article class="timeline-entry" <%= metadataAttrs(item) %>>
+    <div class="timeline-rail">
+      <% if (item.logo) { %>
+        <span class="logo-tile" data-bg="<%- item["logo-bg"] || "light" %>">
+          <img src="<%- item.logo %>" alt="<%- item.org || item.title %>" loading="lazy">
+        </span>
+      <% } %>
+      <% if (period(item)) { %><span class="timeline-period"><%- period(item) %></span><% } %>
+    </div>
+    <div class="timeline-body">
+      <h3 class="timeline-title listing-title"><%- item.title %></h3>
+      <% if (item.org) { %>
+        <p class="timeline-org">
+          <% if (item.url) { %><a href="<%- item.url %>" target="_blank" rel="noopener"><%- item.org %></a>
+          <% } else { %><%- item.org %><% } %>
+        </p>
+      <% } %>
+      <% if (list(item.points).length) { %>
+        <ul class="timeline-points">
+          <% for (const point of list(item.points)) { %><li><%- point %></li><% } %>
+        </ul>
+      <% } %>
+    </div>
+  </article>
+<% } %>
+</div>
+```
