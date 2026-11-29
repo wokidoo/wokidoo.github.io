@@ -2,7 +2,14 @@
 title: GoTree
 subtitle: Node-based decision trees
 image: https://raw.githubusercontent.com/wokidoo/GoTree/refs/heads/main/icon.svg
-tags: [Godot, GDScript, Plugin]
+tags: [Godot, Tool]
 repo: https://github.com/wokidoo/GoTree
 year: 2026
 ---
+
+GoTree is a Godot plugin for building behaviour trees out of nodes in the scene
+tree. It includes sequences and selectors for control flow, along with decorators
+for conditions, delays, cooldowns, repetition and changing a branch's result.
+Custom behaviours are written by extending a few base classes, with a shared actor
+and blackboard giving every node access to the same data. The core is
+deliberately small and readable so that it can be adapted to many use cases.

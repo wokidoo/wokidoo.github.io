@@ -58,16 +58,15 @@ title: My Game
 subtitle: One-line pitch
 image: ../img/projects/my-game.gif   # or a full URL; SVGs show as icons
 tags: [Godot, GDScript]
-repo: https://github.com/wokidoo/MyGame   # optional "Source" link
-play: https://wokidoo.itch.io/my-game     # optional "Play" link
+repo: https://github.com/wokidoo/MyGame   # optional "Source code" button
+play: https://wokidoo.itch.io/my-game     # optional "Play it" button
 year: 2027        # shown on the card; the Projects page sorts newest first
 featured: true    # also show it under "Selected work" on the home page
 order: 1          # position within "Selected work", lowest first
 ---
 
-Optional write-up. If there's text here, the card links to a project page
-with the image and buttons at the top. If not, the card links straight to
-`play` or `repo`.
+Optional write-up. The card always links to the project's page, which has the
+image and the `play`/`repo` buttons at the top. The same buttons are on the card.
 ```
 
 The Projects page has filter and sort buttons, built automatically from each

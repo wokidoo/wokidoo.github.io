@@ -3,24 +3,17 @@
 /* Project cards — used by projects.qmd and the "Selected work" strip on the
    home page. One .qmd file per project in projects/. Fields:
      title, subtitle, image, tags, repo, play, year, order, featured
-   If the project file has body text, the card links to its own page;
-   otherwise it links straight to `play` or `repo`.
+   The card always links to the project's own page. `play` and `repo` become
+   buttons on the card, matching the ones on that page
+   (_includes/project-header.lua).
    Tag chips link to projects.html#tag=<tag>, which the controls read. */
 
 const FALLBACK = "/img/projects/placeholder.svg";
 const list = (value) => (!value ? [] : Array.isArray(value) ? value : [value]);
 const ext = 'target="_blank" rel="noopener"';
-// `description` is only a placeholder at this point, so use the word count:
-// a project file with no write-up counts as 1 word.
-const hasPage = (item) => parseInt(item["word-count"], 10) > 1;
-const mainLink = (item) =>
-  hasPage(item) ? `href="${item.path}"`
-  : item.play ? `href="${item.play}" ${ext}`
-  : item.repo ? `href="${item.repo}" ${ext}`
-  : `href="${item.path}"`;
 %>
 <div class="project-grid list">
-<% for (const item of items) { const link = mainLink(item); %>
+<% for (const item of items) { const link = `href="${item.path}"`; %>
   <article class="project-card" data-tags="<%- list(item.tags).join("|") %>"
            data-year="<%- item.year ?? "" %>"
            data-title="<%- item.title %>" <%= metadataAttrs(item) %>>
@@ -37,11 +30,12 @@ const mainLink = (item) =>
           <% for (const tag of list(item.tags)) { %><li><a href="/projects.html#tag=<%- encodeURIComponent(tag) %>"><%- tag %></a></li><% } %>
         </ul>
       <% } %>
-      <div class="project-links">
-        <% if (hasPage(item)) { %><a class="text-link" href="<%- item.path %>">Read more</a><% } %>
-        <% if (item.play) { %><a class="text-link" href="<%- item.play %>" <%= ext %>>Play</a><% } %>
-        <% if (item.repo) { %><a class="text-link" href="<%- item.repo %>" <%= ext %>>Source</a><% } %>
-      </div>
+      <% if (item.play || item.repo) { %>
+        <div class="project-links">
+          <% if (item.play) { %><a class="button" href="<%- item.play %>" aria-label="Play it: <%- item.title %>" <%= ext %>>Play it</a><% } %>
+          <% if (item.repo) { %><a class="button" href="<%- item.repo %>" aria-label="Source code for <%- item.title %>" <%= ext %>>Source code</a><% } %>
+        </div>
+      <% } %>
     </div>
   </article>
 <% } %>

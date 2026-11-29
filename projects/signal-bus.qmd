@@ -2,7 +2,7 @@
 title: SignalBus
 subtitle: Globally accessible signals for Godot
 image: https://raw.githubusercontent.com/wokidoo/SignalBus/refs/heads/main/icon.svg
-tags: [Godot, GDScript, Plugin]
+tags: [Godot, Tool]
 repo: https://github.com/wokidoo/SignalBus
 year: 2024
 order: 2

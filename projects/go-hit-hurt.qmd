@@ -2,7 +2,10 @@
 title: GoHitHurt
 subtitle: Generic node-based hurtboxes & hitboxes
 image: https://raw.githubusercontent.com/wokidoo/GoHitHurt/refs/heads/main/icon.svg
-tags: [Godot, GDScript, Plugin]
+tags: [Godot, Tool]
 repo: https://github.com/wokidoo/GoHitHurt
 year: 2026
 ---
+
+GoHitHurt is a Godot plugin that implements generic hit & hurtbox nodes for
+both 2D and 3D games. It is intended to unify hit detection across projects and built as minimally possible to allow for easier portability across various projects.

@@ -2,13 +2,15 @@
 title: Field of Reeds
 subtitle: Procedural 3D world-building toolkit
 image: ../img/projects/field-of-reeds.gif
-tags: [Godot, GDScript, GDShader, Blender]
+tags: [Godot, Tool, Graphics]
 repo: https://github.com/wokidoo/FieldOfReeds
 year: 2025
 order: 1
 featured: true
 ---
 
-Field of Reeds is a 3D dev tool built with the Godot Engine. It provides
+Field of Reeds was an experiment built over March break of 2025. 
+
+It is a 3D dev tool built with the Godot Engine meant to provide tools for
 procedural terrain generation, dynamic environmental interactions, and other
 advanced mechanics to enhance 3D world creation.

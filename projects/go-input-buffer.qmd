@@ -2,7 +2,15 @@
 title: GoInputBuffer
 subtitle: Global input buffering
 image: https://raw.githubusercontent.com/wokidoo/GoInputBuffer/refs/heads/main/icon.svg
-tags: [Godot, GDScript, Plugin]
+tags: [Godot, Tool]
 repo: https://github.com/wokidoo/GoInputBuffer
 year: 2026
 ---
+
+GoInputBuffer is a Godot plugin that lets player inputs carry over several
+frames, which is useful for features like coyote time, fighting game combos and
+more responsive platformer controls. Input events are added to a global buffer
+with a lifetime in frames, and gameplay code can look up the most recent instance
+of an action when it needs it. Lifetimes are counted in physics frames for more
+consistent results, and the buffer size and default lifetime can be changed in
+the project settings.

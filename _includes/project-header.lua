@@ -7,10 +7,6 @@ local function meta_string(meta, key)
 end
 
 function Pandoc(doc)
-  -- No write-up means the card links straight to play/repo, so leave the
-  -- page empty: otherwise the buttons would count as its description.
-  if #doc.blocks == 0 then return doc end
-
   local header = {}
   local image = meta_string(doc.meta, "image")
   if image then

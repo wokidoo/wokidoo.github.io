@@ -2,7 +2,7 @@
 title: Only Way Out
 subtitle: Platformer · CoCo Jam 2021
 image: ../img/projects/only-way-out.png
-tags: [Unity, C#, Game Jam]
+tags: [Unity, Game]
 play: https://wokidoo.itch.io/only-way-out
 year: 2021
 order: 3

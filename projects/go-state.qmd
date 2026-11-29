@@ -2,7 +2,14 @@
 title: GoState
 subtitle: Node-based state machines
 image: https://raw.githubusercontent.com/wokidoo/GoState/refs/heads/main/icon.svg
-tags: [Godot, GDScript, Plugin]
+tags: [Godot, Tool]
 repo: https://github.com/wokidoo/GoState
 year: 2025
 ---
+
+GoState is a lightweight Godot plugin for building hierarchical state machines
+out of nodes. States, transitions and nested state machines are laid out in the
+scene tree, and transitions are triggered by named events from code. Each state
+emits signals as it is entered, exited and processed, so animations, sounds and
+gameplay logic can hook into its lifecycle. When a nested machine is re-entered,
+it can either resume its last active state or start over from its initial one.

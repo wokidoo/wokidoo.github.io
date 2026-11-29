@@ -89,12 +89,16 @@ main.content .project-title {
 
 .project-links {
   display: flex;
-  gap: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-xs);
   margin-top: auto;
   padding-top: var(--space-sm);
 
   // …but these stay clickable on top of it.
   a { position: relative; z-index: 1; }
+
+  // Same button as on the project page, sized down for the card.
+  .button { padding: 0.45rem 0.85rem; }
 }
 
 // --- Project page header -----------------------------------------------------

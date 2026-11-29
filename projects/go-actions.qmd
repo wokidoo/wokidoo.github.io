@@ -2,7 +2,14 @@
 title: GoActions
 subtitle: Node-based events
 image: https://raw.githubusercontent.com/wokidoo/GoActions/refs/heads/main/icon.svg
-tags: [Godot, GDScript, Plugin]
+tags: [Godot, Tool]
 repo: https://github.com/wokidoo/GoActions
 year: 2026
 ---
+
+GoActions is a Godot plugin for wiring up node behaviour in the scene tree
+instead of writing a new script for every event. It provides small action nodes
+that call methods, set or tween properties, wait, or free a node, all configured
+from the inspector. Actions can be composed into sequences that run one after
+another or in parallel, and new ones can be added by extending the base
+`GoAction` class and overriding a single method.

@@ -1,0 +1,19 @@
+---
+title: Digging For Family
+subtitle: Puzzle game · Global Game Jam 2023
+image: ../img/projects/digging-for-family.png
+tags: [Unity, Game]
+play: https://ababoisgone.itch.io/digging-for-family
+year: 2023
+---
+
+Digging For Family is a top-down puzzle game developed with the Unity game engine
+in 48 hours for [Global Game Jam 2023 at Concordia](https://itch.io/jam/global-game-jam-2023-concordia).
+
+An evil oak tree has taken your mole family, and promises to return them if you
+plant his seeds using a tail made from his roots. You can walk freely
+underground, but above ground the only way to move is to slingshot yourself with
+your root-tail. Use mole holes to switch between layers and get the seed to its
+hole, but stay off the flower beds: the tree will pull you towards him.
+
+![](../img/projects/digging-for-family-level.png){fig-alt="A level with a mole, an oak tree, a seed, flower beds and a mole hole"}

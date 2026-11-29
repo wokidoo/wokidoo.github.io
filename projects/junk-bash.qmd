@@ -1,0 +1,15 @@
+---
+title: Junk Bash
+subtitle: Horde shooter · McGame Jam 2025
+image: ../img/projects/junk-bash.png
+tags: [Godot, Game]
+play: https://wokidoo.itch.io/junkbash
+year: 2025
+---
+
+Junk Bash is a horde survival game developed with the Godot engine as a
+submission for [McGame Jam 2025](https://itch.io/jam/mcgame-jam-2025).
+
+You play as Pomponne, a garbage lady facing off against heaps of trash. Defeat
+enemies to find lost weapons, then stack items to boost their power and survive
+the horde.
