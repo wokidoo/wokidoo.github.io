@@ -8,11 +8,12 @@ uniform vec3  uAccent;      // accent colour
 uniform float uDark;        // 0 light mode, 1 dark mode
 uniform float uScroll;
 
-const int STEPS = 16;
-vec3 move_speed = vec3(0.0,0,0.075);
-float near_plane = 1.0;
-float far_plane = 3.0;
-float cam_fov = 2.0;
+const int STEPS = 32;
+vec3 shade_color = vec3(1.0,0.0,0.933);
+vec3 move_speed = vec3(0.0,-0.05,0.0);
+float near_plane = 2.0;
+float far_plane = 6.0;
+float cam_fov = 2.5;
 
 vec3 mod289(vec3 x) {
   return x - floor(x * (1.0 / 289.0)) * 289.0;
@@ -124,13 +125,13 @@ void main() {
   for (int i = 0; i < STEPS; i++) {
     float t = near_plane + step_size * float(i);
     if (snoise(cam_pos + ray_dir * t) > 0.5) {
-      depth = t;                        // distance along the ray, not z
+      depth = t;                    // distance along the ray, not z
       break;
     }
   }
-  float brightness = clamp((far_plane - depth) / (far_plane - near_plane), 0.0, 1.0);
+  float brightness = clamp((far_plane - depth)/(far_plane-near_plane), 0.0, 1.0);
 
-  // Fade into the page colour, so the far plane reads as fog in both themes
-  vec3 col = mix(uPaper, uAccent, brightness);
-  gl_FragColor = vec4(col.rgb, 1.0);
+  vec3 col = mix(uPaper,shade_color,smoothstep(0.0,0.75,brightness));
+  col = mix(col,uAccent,smoothstep(0.25,1.0,brightness));
+  gl_FragColor = vec4(col,1.0);
 }
