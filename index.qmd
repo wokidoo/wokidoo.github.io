@@ -48,7 +48,7 @@ background in computer and mechanical engineering. I started out in mechanical
 engineering technology at Dawson College, then studied computer engineering at
 Concordia before moving to software.
 
-My focus us on gameplay/system design, emergent gameplay and balancing. That's led me to build
+My focus is on gameplay/system design, emergent gameplay, and balancing. That's led me to build
 [various development tools](projects.qmd#tag=Tool) and 
 [games using both the Godot & Unity engines](projects.qmd#tag=Game).
 
