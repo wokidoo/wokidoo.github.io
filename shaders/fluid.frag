@@ -132,6 +132,6 @@ void main() {
   float brightness = clamp((far_plane - depth)/(far_plane-near_plane), 0.0, 1.0);
 
   vec3 col = mix(uPaper,shade_color,smoothstep(0.0,0.75,brightness));
-  col = mix(col,uAccent,smoothstep(0.25,1.0,brightness));
+  col = mix(col,uAccent,smoothstep(0.15,1.0,brightness));
   gl_FragColor = vec4(col,1.0);
 }

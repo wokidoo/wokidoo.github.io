@@ -45,6 +45,9 @@ main.content h1.hero-name {
   .hero-photo { max-width: 9rem; }
 }
 
+// One width for every paragraph (the default is in ch, so it grows with the font).
+main.content #about p { max-width: 44rem; }
+
 #about p:first-of-type {
   font-size: var(--text-md);
 }

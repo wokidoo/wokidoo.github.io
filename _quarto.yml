@@ -38,7 +38,10 @@ socials: &socials
 website:
   title: Charles Partous
   site-url: https://charlespartous.com
-  description: Software and game developer based in Montréal.
+  description: Software developer and technical artist in Montréal. I make games, gameplay systems, and open-source tools for game development.
+  image: img/me.jpeg        # link-preview image for pages without their own
+  open-graph: true          # link previews (Discord, LinkedIn, …)
+  twitter-card: true
   draft-mode: gone          # posts with `draft: true` are left out of the build
   page-navigation: false
   navbar:

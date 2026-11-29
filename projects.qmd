@@ -1,6 +1,7 @@
 ---
 title: Projects
 subtitle: Games, tools, and experiments.
+image: img/me.jpeg   # link preview; otherwise it picks the first large GIF
 # Newest first (by `year:`), ties A–Z. Visitors can re-sort on the page.
 listing:
   contents: projects/*.qmd

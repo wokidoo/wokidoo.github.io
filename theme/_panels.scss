@@ -43,6 +43,9 @@ body:not(.home) main.content {
 
 // Phones: run panels edge to edge so the text keeps its width.
 @media (max-width: 40rem) {
+  // Quarto's page grid keeps a margin column on each side; span those too.
+  #quarto-content > main.content { grid-column: screen-start / screen-end; }
+
   body.home main.content > :is(.hero, section.level2),
   body:not(.home) main.content {
     border-inline: none;

@@ -1,5 +1,6 @@
 ---
 pagetitle: Charles Partous
+description-meta: Software developer and technical artist in Montréal. I make games, gameplay systems, and open-source tools for game development.
 body-classes: home   # home page: one reading panel per section (theme/_panels.scss)
 listing:
   - id: experience-list
@@ -27,34 +28,33 @@ listing:
 :::
 
 ::: {.hero-text}
-[Software & game developer · Montréal]{.eyebrow}
+[Software developer & technical artist · Montréal]{.eyebrow}
 
 # Charles Partous {.hero-name}
 
-I build games, gameplay systems, and open-source tools for the Godot engine.
+I make games, software systems, and open-source tools for game development.
 
 ::: {.button-row}
-[Get in touch](mailto:charles.partous+website@gmail.com){.button .button-primary}
-[See my work](projects.qmd){.button}
+[See my work](projects.qmd){.button .button-primary}
+[Get in touch](mailto:charles.partous+website@gmail.com){.button}
 :::
 :::
 :::
 
 ## About {#about}
 
-I'm a game developer and software engineering student at Concordia University
-in Montréal. I was president of the Concordia Game Development Club
-([CGD](https://www.concordiagamedev.ca/)), whose goal is to bring together
-novice and veteran game developers, share industry-relevant skills and
-practices, and host competitions and networking events.
+I'm a software engineering student at Concordia University in Montréal, with a
+background in computer and mechanical engineering. I started out in mechanical
+engineering technology at Dawson College, then studied computer engineering at
+Concordia before moving to software.
 
-Over the last half-decade I've built up experience as both a programmer and a
-game designer, across a range of academic and personal projects.
+My focus us on gameplay/system design, emergent gameplay and balancing. That's led me to build
+[various development tools](projects.qmd#tag=Tool) and 
+[games using both the Godot & Unity engines](projects.qmd#tag=Game).
 
-These days I'm most interested in system design, procedural content
-generation, and gameplay balancing. I also like giving back to the game dev
-ecosystem by writing open-source plugins for the
-[Godot](https://godotengine.org/) engine.
+I also like bringing developers together: as president of the
+[Concordia Game Development Club](https://www.concordiagamedev.ca/), I designed
+and organized multi-day game jams and helped maintain a passionate community of game developers.
 
 ## Selected work {#work}
 
