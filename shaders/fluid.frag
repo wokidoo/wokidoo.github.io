@@ -8,12 +8,12 @@ uniform vec3  uAccent;      // accent colour
 uniform float uDark;        // 0 light mode, 1 dark mode
 uniform float uScroll;
 
-const int STEPS = 32;
+const int STEPS = 64;
 vec3 shade_color = vec3(1.0,0.0,0.933);
 vec3 move_speed = vec3(0.0,-0.05,0.0);
 float near_plane = 2.0;
 float far_plane = 6.0;
-float cam_fov = 2.5;
+float cam_fov = 2.0;
 
 vec3 mod289(vec3 x) {
   return x - floor(x * (1.0 / 289.0)) * 289.0;
